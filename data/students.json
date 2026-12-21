@@ -1,0 +1,22 @@
+[
+  { "id": 1, "name": "Aarav Sharma", "age": 12, "gender": "Male", "class": 7, "school": "Government Upper Primary School, Rampur", "district": "Sitapur", "attendance": 92, "marks": 78, "enrollmentStatus": "Enrolled" },
+  { "id": 2, "name": "Ananya Verma", "age": 13, "gender": "Female", "class": 8, "school": "Saraswati Vidya Mandir, Khairabad", "district": "Sitapur", "attendance": 96, "marks": 88, "enrollmentStatus": "Enrolled" },
+  { "id": 3, "name": "Rohan Meena", "age": 15, "gender": "Male", "class": 10, "school": "Government Senior Secondary School, Baytu", "district": "Barmer", "attendance": 81, "marks": 64, "enrollmentStatus": "Enrolled" },
+  { "id": 4, "name": "Priya Kumari", "age": 11, "gender": "Female", "class": 6, "school": "Government Middle School, Tikari", "district": "Gaya", "attendance": 89, "marks": 72, "enrollmentStatus": "Enrolled" },
+  { "id": 5, "name": "Suresh Yadav", "age": 14, "gender": "Male", "class": 9, "school": "Janta High School, Belaganj", "district": "Gaya", "attendance": 58, "marks": 49, "enrollmentStatus": "Dropped Out" },
+  { "id": 6, "name": "Lakshmi Naik", "age": 12, "gender": "Female", "class": 7, "school": "Zilla Parishad School, Peth", "district": "Nashik", "attendance": 94, "marks": 85, "enrollmentStatus": "Enrolled" },
+  { "id": 7, "name": "Omkar Patil", "age": 14, "gender": "Male", "class": 9, "school": "Zilla Parishad High School, Surgana", "district": "Nashik", "attendance": 87, "marks": 69, "enrollmentStatus": "Enrolled" },
+  { "id": 8, "name": "Kavya Hegde", "age": 13, "gender": "Female", "class": 8, "school": "Government Higher Primary School, Kalghatgi", "district": "Dharwad", "attendance": 97, "marks": 91, "enrollmentStatus": "Enrolled" },
+  { "id": 9, "name": "Manjunath Gowda", "age": 15, "gender": "Male", "class": 10, "school": "Government High School, Navalgund", "district": "Dharwad", "attendance": 76, "marks": 58, "enrollmentStatus": "Transferred" },
+  { "id": 10, "name": "Sunita Majhi", "age": 11, "gender": "Female", "class": 6, "school": "Tribal Welfare School, Semiliguda", "district": "Koraput", "attendance": 84, "marks": 66, "enrollmentStatus": "Enrolled" },
+  { "id": 11, "name": "Bikram Sahu", "age": 16, "gender": "Male", "class": 10, "school": "Government High School, Jeypore", "district": "Koraput", "attendance": 63, "marks": 52, "enrollmentStatus": "Dropped Out" },
+  { "id": 12, "name": "Fatima Beevi", "age": 12, "gender": "Female", "class": 7, "school": "Government Upper Primary School, Meppadi", "district": "Wayanad", "attendance": 98, "marks": 93, "enrollmentStatus": "Enrolled" },
+  { "id": 13, "name": "Adithya Nair", "age": 14, "gender": "Male", "class": 9, "school": "Government High School, Kalpetta", "district": "Wayanad", "attendance": 90, "marks": 81, "enrollmentStatus": "Enrolled" },
+  { "id": 14, "name": "Simran Kaur", "age": 13, "gender": "Female", "class": 8, "school": "Government Middle School, Dhuri", "district": "Sangrur", "attendance": 93, "marks": 84, "enrollmentStatus": "Enrolled" },
+  { "id": 15, "name": "Harpreet Singh", "age": 15, "gender": "Male", "class": 10, "school": "Government Senior Secondary School, Sunam", "district": "Sangrur", "attendance": 79, "marks": 61, "enrollmentStatus": "Enrolled" },
+  { "id": 16, "name": "Debasmita Mondal", "age": 11, "gender": "Female", "class": 6, "school": "Primary School, Khatra", "district": "Bankura", "attendance": 91, "marks": 77, "enrollmentStatus": "Enrolled" },
+  { "id": 17, "name": "Tapan Mahato", "age": 14, "gender": "Male", "class": 9, "school": "Junior High School, Onda", "district": "Bankura", "attendance": 72, "marks": 55, "enrollmentStatus": "Transferred" },
+  { "id": 18, "name": "Meera Thakur", "age": 12, "gender": "Female", "class": 7, "school": "Government Girls Middle School, Palampur", "district": "Kangra", "attendance": 95, "marks": 89, "enrollmentStatus": "Enrolled" },
+  { "id": 19, "name": "Rahul Chauhan", "age": 13, "gender": "Male", "class": 8, "school": "Government High School, Dharamshala", "district": "Kangra", "attendance": 86, "marks": 70, "enrollmentStatus": "Enrolled" },
+  { "id": 20, "name": "Isha Rathore", "age": 15, "gender": "Female", "class": 10, "school": "Government Senior Secondary School, Sheo", "district": "Barmer", "attendance": 88, "marks": 79, "enrollmentStatus": "Enrolled" }
+]

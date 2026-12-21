@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="EduGrow India student data dashboard" />
+    <title>EduGrow India | Student Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <span class="brand-logo" aria-hidden="true">E</span>
+          <div>
+            <h1 class="brand-name">EduGrow India</h1>
+            <p class="brand-tagline">Improving rural education across India</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <h2 class="page-title">Student Dashboard</h2>
+
+      <!-- Loading indicator -->
+      <div id="loading" class="loading" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">Loading student data...</p>
+      </div>
+
+      <!-- Error message section -->
+      <div id="error-section" class="error-box" role="alert" hidden>
+        <p><strong>Something went wrong.</strong></p>
+        <p id="error-text"></p>
+        <button id="retry-button" type="button" class="btn btn-primary">Try Again</button>
+      </div>
+
+      <div id="dashboard-content" hidden>
+        <!-- Statistics cards -->
+        <section class="cards" aria-label="Statistics">
+          <article class="card">
+            <p class="card-label">Total Students</p>
+            <p id="stat-total" class="card-value">0</p>
+          </article>
+          <article class="card">
+            <p class="card-label">Enrolled Students</p>
+            <p id="stat-enrolled" class="card-value">0</p>
+          </article>
+          <article class="card">
+            <p class="card-label">Average Marks</p>
+            <p id="stat-marks" class="card-value">0</p>
+          </article>
+          <article class="card">
+            <p class="card-label">Average Attendance</p>
+            <p id="stat-attendance" class="card-value">0%</p>
+          </article>
+        </section>
+
+        <!-- Search and filters -->
+        <section class="controls" aria-label="Search and filters">
+          <div class="control control-search">
+            <label for="search-input">Search by name</label>
+            <input id="search-input" type="search" placeholder="Type a student name..." autocomplete="off" />
+          </div>
+          <div class="control">
+            <label for="class-filter">Class</label>
+            <select id="class-filter"></select>
+          </div>
+          <div class="control">
+            <label for="district-filter">District</label>
+            <select id="district-filter"></select>
+          </div>
+          <div class="control">
+            <label for="marks-filter">Marks above</label>
+            <input id="marks-filter" type="number" min="0" max="100" placeholder="e.g. 75" />
+          </div>
+          <div class="control">
+            <label for="sort-select">Sort by name</label>
+            <select id="sort-select">
+              <option value="asc">A to Z</option>
+              <option value="desc">Z to A</option>
+            </select>
+          </div>
+          <div class="control control-button">
+            <button id="reset-button" type="button" class="btn btn-secondary">Reset</button>
+          </div>
+        </section>
+
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+
+        <!-- Empty search result -->
+        <p id="empty-message" class="empty-message" hidden>
+          No students found. Try a different search or filter.
+        </p>
+
+        <!-- Student table -->
+        <div id="table-wrapper" class="table-wrapper">
+          <table class="student-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Class</th>
+                <th>School</th>
+                <th>District</th>
+                <th>Attendance</th>
+                <th>Marks</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="student-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; EduGrow India &middot; Internectual Sprint 2 &middot; FSD-103-W2-01</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
