@@ -1,38 +1,47 @@
 
-// dataFetcher.js
-// Fetches and processes student data using ES Modules.
+/**
+ * @typedef {import("./types").Student} Student
+ */
 
-// Function 1: Fetch student data asynchronously
+/**
+ * Fetch student data from JSON.
+ * @returns {Promise<Student[]>}
+ */
 export async function fetchStudentData() {
-  try {
-    const response = await fetch("./students.json");
+    const response = await fetch("./data/students.json");
 
     if (!response.ok) {
-      throw new Error(`HTTP Error: ${response.status}`);
+        throw new Error(`Unable to load students: ${response.status}`);
     }
 
     const students = await response.json();
 
     if (!Array.isArray(students)) {
-      throw new Error("Student data must be an array.");
+        throw new Error("Student data must be an array.");
     }
 
-    return students;
-
-  } catch (error) {
-    console.error("Error fetching student data:", error);
-    throw error;
-  }
+    return processStudentData(students);
 }
 
-// Function 2: Process student data
+/**
+ * Process and normalize student records.
+ * @param {Student[]} students
+ * @returns {Student[]}
+ */
 export function processStudentData(students) {
-  if (!Array.isArray(students)) {
-    throw new Error("Invalid student data.");
-  }
-
-  return students.map((student) => ({
-    ...student,
-    grade: Number(student.grade)
-  }));
+    return students.map((student) => ({
+        ...student,
+        id: Number(student.id),
+        name: String(student.name || ""),
+        grade: student.grade ?? student.class ?? "",
+        enrollment_date: student.enrollment_date ?? "",
+        age: Number(student.age || 0),
+        class: Number(student.class || 0),
+        attendance: Number(student.attendance || 0),
+        marks: Number(student.marks || 0),
+        gender: String(student.gender || ""),
+        school: String(student.school || ""),
+        district: String(student.district || ""),
+        enrollmentStatus: String(student.enrollmentStatus || "")
+    }));
 }
