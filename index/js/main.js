@@ -1,142 +1,32 @@
+// main.js
+// Uses the typed functions from dataFetcher.js and shows type safety.
 
-import { fetchStudentData } from "../dataFetcher.js";
+import { fetchStudents, filterByGrade, sortByName, findStudentById } from "./dataFetcher.js";
 
-import {
-    filterByClass,
-    filterByDistrict,
-    searchStudentsByName,
-    sortStudentsByName,
-    filterByMarksAbove,
-    getStatistics,
-    getUniqueValues
-} from "./studentProcessor.js";
+/** @typedef {import('./types').Student} Student */
 
-import {
-    updateStudentList,
-    showLoading,
-    showError,
-    hideError,
-    showContent,
-    populateSelect
-} from "./ui.js";
+async function run() {
+  /** @type {Student[]} */
+  const students = await fetchStudents();
+  console.log("Total students:", students.length);
 
-let allStudents = [];
+  console.log("Sorted by name:");
+  sortByName(students).forEach((s) => {
+    console.log(`  #${s.id} ${s.name} | Grade ${s.grade} | Enrolled ${s.enrollment_date}`);
+  });
 
-const $ = (id) => document.getElementById(id);
+  console.log("Grade 7 students:", filterByGrade(students, "7").map((s) => s.name));
 
-function renderDynamicStudentList(students) {
-    const container = $("student-list");
+  const student = findStudentById(students, 1);
+  if (student) {
+    console.log("Student 1:", student.name);
 
-    if (!container) {
-        console.error("student-list element is missing in index.html");
-        return;
-    }
-
-    container.replaceChildren();
-
-    students.forEach((student) => {
-        const item = document.createElement("li");
-
-        const name = document.createElement("strong");
-        name.textContent = student.name;
-
-        const grade = document.createElement("span");
-        grade.textContent = `Grade ${student.class}`;
-
-        item.append(name, grade);
-        container.appendChild(item);
-    });
+    // TYPE SAFETY DEMO: "gradee" is a typo. TypeScript reports an error here,
+    // so the mistake is caught while coding. "@ts-expect-error" tells the
+    // compiler we know this line is wrong, so the check still passes.
+    // @ts-expect-error Property 'gradee' does not exist on type 'Student'.
+    console.log(student.gradee);
+  }
 }
 
-function applyFilters() {
-    let result = [...allStudents];
-
-    result = filterByClass(result, $("class-filter").value);
-    result = filterByDistrict(result, $("district-filter").value);
-
-    result = searchStudentsByName(
-        result,
-        $("search-input").value
-    );
-
-    const minimumMarks = $("marks-filter").value;
-
-    if (minimumMarks !== "") {
-        result = filterByMarksAbove(result, minimumMarks);
-    }
-
-    result = sortStudentsByName(
-        result,
-        $("sort-select").value
-    );
-
-    updateStudentList(
-        result,
-        allStudents.length,
-        getStatistics(result)
-    );
-
-    renderDynamicStudentList(result);
-}
-
-function resetFilters() {
-    $("search-input").value = "";
-    $("class-filter").value = "all";
-    $("district-filter").value = "all";
-    $("marks-filter").value = "";
-    $("sort-select").value = "asc";
-
-    applyFilters();
-}
-
-async function loadStudents() {
-    hideError();
-    showContent(false);
-    showLoading(true);
-
-    try {
-        // Fetch and process student records.
-        allStudents = await fetchStudentData();
-
-        populateSelect(
-            "class-filter",
-            getUniqueValues(allStudents, "class"),
-            "All Classes",
-            (value) => `Class ${value}`
-        );
-
-        populateSelect(
-            "district-filter",
-            getUniqueValues(allStudents, "district"),
-            "All Districts"
-        );
-
-        showContent(true);
-        applyFilters();
-
-    } catch (error) {
-        console.error("Loading error:", error);
-
-        const message = error instanceof Error
-            ? error.message
-            : "Unable to load student data.";
-
-        showError(message);
-
-    } finally {
-        showLoading(false);
-    }
-}
-
-function setupEventListeners() {
-    $("search-input").addEventListener("input", applyFilters);
-    $("class-filter").addEventListener("change", applyFilters);
-    $("district-filter").addEventListener("change", applyFilters);
-    $("marks-filter").addEventListener("input", applyFilters);
-    $("sort-select").addEventListener("change", applyFilters);
-    $("reset-button").addEventListener("click", resetFilters);
-    $("retry-button").addEventListener("click", loadStudents);
-}
-
-setupEventListeners();
-loadStudents();
+run();
